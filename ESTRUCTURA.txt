@@ -1,0 +1,112 @@
+═══════════════════════════════════════════════════════════════
+  ESTRUCTURA EXACTA DE TU PROYECTO
+═══════════════════════════════════════════════════════════════
+
+Así debe verse tu carpeta "proyecto-canciones":
+
+
+proyecto-canciones/
+│
+├── index.html                          ✅ YA INCLUIDO
+├── README.md                           ✅ YA INCLUIDO
+├── INSTRUCCIONES.txt                   ✅ YA INCLUIDO
+├── COMANDOS.txt                        ✅ YA INCLUIDO
+├── ESTRUCTURA.txt                      ✅ Este archivo
+├── .gitignore                          ✅ YA INCLUIDO
+│
+└── musicas/
+    │
+    ├── like-you-do-joji/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── die-for-you-the-weeknd/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── como-tu-magic-music-box-leon-larregui/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── beso-josean-log/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── i-wanna-be-yours-arctic-monkeys/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── sabor-a-chocolate-elefante/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── entre-canibales-soda-stereo/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── querer-querernos-canserbero/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── birdie-leon-larregui/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── locos-leon-larregui/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    ├── piel-canela-los-panchos/
+    │   ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+    │   └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+    │
+    └── labios-rotos-zoe/
+        ├── audio.mp3                   ⚠️ AGREGAR TU ARCHIVO
+        └── foto.jpg                    ⚠️ AGREGAR TU IMAGEN
+
+
+═══════════════════════════════════════════════════════════════
+⚠️ IMPORTANTE - CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+✅ Cada carpeta debe tener EXACTAMENTE 2 archivos:
+   - audio.mp3 (la canción)
+   - foto.jpg (la imagen de portada)
+
+✅ Los nombres deben ser EXACTOS:
+   ❌ MAL: Audio.mp3, AUDIO.MP3, cancion.mp3
+   ✅ BIEN: audio.mp3
+
+   ❌ MAL: Foto.jpg, imagen.jpg, cover.jpg
+   ✅ BIEN: foto.jpg
+
+✅ Total de archivos que debes agregar:
+   - 12 archivos audio.mp3 (uno por carpeta)
+   - 12 archivos foto.jpg (uno por carpeta)
+   - TOTAL: 24 archivos
+
+
+═══════════════════════════════════════════════════════════════
+📝 CÓMO VERIFICAR QUE TODO ESTÁ BIEN
+═══════════════════════════════════════════════════════════════
+
+Abre cada carpeta dentro de "musicas/" y verifica:
+
+1. ¿La carpeta tiene 2 archivos?
+2. ¿Uno se llama "audio.mp3"?
+3. ¿El otro se llama "foto.jpg"?
+
+Si las 12 carpetas cumplen esto, ¡estás listo para subir a GitHub!
+
+
+═══════════════════════════════════════════════════════════════
+💡 CONSEJO
+═══════════════════════════════════════════════════════════════
+
+Puedes renombrar tus archivos en lote:
+- En Windows: Usa el Explorador de archivos
+- En Mac: Selecciona archivos > Botón derecho > Renombrar X elementos
+- En Linux: Usa el comando "mv" en la terminal
+
+
+═══════════════════════════════════════════════════════════════

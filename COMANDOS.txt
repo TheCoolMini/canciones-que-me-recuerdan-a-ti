@@ -1,0 +1,98 @@
+═══════════════════════════════════════════════════════════════
+  COMANDOS PARA COPIAR Y PEGAR (Git)
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE: Abre estos comandos y ejecútalos UNO POR UNO en la terminal
+
+
+══════════════════════════════════════════════════════════════
+PASO 1: Navegar a tu carpeta del proyecto
+══════════════════════════════════════════════════════════════
+
+cd ruta/a/proyecto-canciones
+
+(Reemplaza "ruta/a/proyecto-canciones" con la ruta real de tu carpeta)
+
+
+══════════════════════════════════════════════════════════════
+PASO 2: Inicializar Git
+══════════════════════════════════════════════════════════════
+
+git init
+
+
+══════════════════════════════════════════════════════════════
+PASO 3: Agregar todos los archivos
+══════════════════════════════════════════════════════════════
+
+git add .
+
+
+══════════════════════════════════════════════════════════════
+PASO 4: Hacer el primer commit
+══════════════════════════════════════════════════════════════
+
+git commit -m "Primer commit: Proyecto de canciones para mi novia 💕"
+
+
+══════════════════════════════════════════════════════════════
+PASO 5: Renombrar rama a main
+══════════════════════════════════════════════════════════════
+
+git branch -M main
+
+
+══════════════════════════════════════════════════════════════
+PASO 6: Conectar con tu repositorio de GitHub
+══════════════════════════════════════════════════════════════
+
+git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
+
+⚠️ REEMPLAZA:
+   - TU-USUARIO con tu nombre de usuario de GitHub
+   - TU-REPOSITORIO con el nombre de tu repositorio
+
+Ejemplo:
+git remote add origin https://github.com/pablito/canciones-para-ti.git
+
+
+══════════════════════════════════════════════════════════════
+PASO 7: Subir todo a GitHub
+══════════════════════════════════════════════════════════════
+
+git push -u origin main
+
+
+══════════════════════════════════════════════════════════════
+✅ ¡LISTO! Tu proyecto está en GitHub
+══════════════════════════════════════════════════════════════
+
+Ahora ve a GitHub y activa GitHub Pages en Settings > Pages
+
+
+══════════════════════════════════════════════════════════════
+📝 COMANDOS PARA ACTUALIZAR EN EL FUTURO
+══════════════════════════════════════════════════════════════
+
+Cuando quieras agregar/cambiar canciones:
+
+git add .
+git commit -m "Actualización de canciones"
+git push
+
+
+══════════════════════════════════════════════════════════════
+🔧 VERIFICAR QUE TODO ESTÁ BIEN
+══════════════════════════════════════════════════════════════
+
+Ver el estado:
+git status
+
+Ver el historial:
+git log
+
+Ver los archivos que se subirán:
+git ls-files
+
+
+══════════════════════════════════════════════════════════════

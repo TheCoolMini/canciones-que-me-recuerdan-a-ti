@@ -1,0 +1,213 @@
+═══════════════════════════════════════════════════════════════
+  INSTRUCCIONES PARA SUBIR TU PROYECTO A GITHUB PAGES
+═══════════════════════════════════════════════════════════════
+
+📋 ANTES DE EMPEZAR:
+
+✅ Este proyecto YA está listo para GitHub
+✅ Solo necesitas agregar tus archivos MP3 y JPG
+✅ Sigue estos pasos en orden
+
+
+══════════════════════════════════════════════════════════════
+PASO 1: AGREGAR TUS ARCHIVOS DE MÚSICA
+══════════════════════════════════════════════════════════════
+
+Copia tus archivos en las carpetas correspondientes:
+
+📁 musicas/like-you-do-joji/
+   → audio.mp3 (tu canción)
+   → foto.jpg (imagen de portada)
+
+📁 musicas/die-for-you-the-weeknd/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/como-tu-magic-music-box-leon-larregui/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/beso-josean-log/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/i-wanna-be-yours-arctic-monkeys/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/sabor-a-chocolate-elefante/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/entre-canibales-soda-stereo/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/querer-querernos-canserbero/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/birdie-leon-larregui/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/locos-leon-larregui/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/piel-canela-los-panchos/
+   → audio.mp3
+   → foto.jpg
+
+📁 musicas/labios-rotos-zoe/
+   → audio.mp3
+   → foto.jpg
+
+⚠️ IMPORTANTE: Los nombres deben ser EXACTAMENTE "audio.mp3" y "foto.jpg"
+
+
+══════════════════════════════════════════════════════════════
+PASO 2: CREAR REPOSITORIO EN GITHUB
+══════════════════════════════════════════════════════════════
+
+1. Abre tu navegador y ve a: https://github.com
+
+2. Inicia sesión (o crea una cuenta si no tienes)
+
+3. Click en el botón verde "New" o en el ícono "+"
+
+4. Llena el formulario:
+   - Repository name: canciones-para-ti (o el nombre que prefieras)
+   - Description: Proyecto especial de música
+   - Public o Private: TÚ DECIDES (ambos funcionan con GitHub Pages)
+   - ❌ NO marques "Add a README file"
+   - ❌ NO marques "Add .gitignore"
+   - ❌ NO selecciones ninguna licencia
+
+5. Click en "Create repository"
+
+6. GUARDA la URL que aparece, se verá así:
+   https://github.com/TU-USUARIO/canciones-para-ti
+
+
+══════════════════════════════════════════════════════════════
+PASO 3: SUBIR TU PROYECTO (Desde la Terminal)
+══════════════════════════════════════════════════════════════
+
+OPCIÓN A - Si tienes Git instalado:
+
+1. Abre la terminal (Terminal en Mac/Linux, Git Bash en Windows)
+
+2. Navega a la carpeta del proyecto:
+   cd ruta/a/proyecto-canciones
+
+3. Ejecuta estos comandos UNO POR UNO:
+
+   git init
+   git add .
+   git commit -m "Primer commit: Proyecto de canciones 💕"
+   git branch -M main
+   git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
+   git push -u origin main
+
+   ⚠️ Reemplaza TU-USUARIO y TU-REPOSITORIO con tus datos
+
+4. Te pedirá tu usuario y contraseña de GitHub
+   (o un token de acceso si tienes autenticación de 2 factores)
+
+
+OPCIÓN B - Si NO tienes Git instalado:
+
+1. Comprime toda la carpeta "proyecto-canciones" en un ZIP
+
+2. Ve a tu repositorio en GitHub
+
+3. Click en "Add file" > "Upload files"
+
+4. Arrastra todos los archivos (descomprimidos) o el ZIP
+
+5. Escribe un mensaje: "Subiendo proyecto completo"
+
+6. Click en "Commit changes"
+
+
+══════════════════════════════════════════════════════════════
+PASO 4: ACTIVAR GITHUB PAGES
+══════════════════════════════════════════════════════════════
+
+1. En tu repositorio de GitHub, click en "Settings" (⚙️)
+
+2. En el menú izquierdo, busca y click en "Pages"
+
+3. En la sección "Build and deployment":
+   - Source: Deploy from a branch
+   - Branch: selecciona "main"
+   - Folder: selecciona "/ (root)"
+
+4. Click en "Save"
+
+5. ¡Espera 1-2 minutos!
+
+6. Refresca la página y verás un mensaje verde que dice:
+   "Your site is live at https://TU-USUARIO.github.io/TU-REPOSITORIO"
+
+
+══════════════════════════════════════════════════════════════
+PASO 5: ¡COMPARTE EL LINK!
+══════════════════════════════════════════════════════════════
+
+Tu proyecto estará en:
+https://TU-USUARIO.github.io/TU-REPOSITORIO
+
+Ejemplo:
+Si tu usuario es "pablito" y tu repo es "canciones-para-ti":
+https://pablito.github.io/canciones-para-ti
+
+🎉 ¡Ya puedes compartir este link con tu novia!
+
+
+══════════════════════════════════════════════════════════════
+❓ SOLUCIÓN DE PROBLEMAS
+══════════════════════════════════════════════════════════════
+
+❌ "El sitio no carga"
+   → Espera 5 minutos más
+   → Verifica que el archivo se llame "index.html"
+   → Revisa que GitHub Pages esté activado
+
+❌ "No se escuchan las canciones"
+   → Verifica que los archivos se llamen "audio.mp3"
+   → Verifica que estén en las carpetas correctas
+   → Abre la consola del navegador (F12) para ver errores
+
+❌ "No se ven las imágenes"
+   → Verifica que se llamen "foto.jpg"
+   → Verifica que estén en las carpetas correctas
+
+❌ "Error: file too large"
+   → Comprime tus MP3 en: https://www.mp3smaller.com/
+   → GitHub tiene límite de 100MB por archivo
+
+❌ "Permission denied al hacer push"
+   → Necesitas configurar un Personal Access Token
+   → Ve a: GitHub > Settings > Developer settings > Personal access tokens
+
+
+══════════════════════════════════════════════════════════════
+📞 NOTAS FINALES
+══════════════════════════════════════════════════════════════
+
+✅ El proyecto es GRATIS y ETERNO en GitHub
+✅ Puedes actualizar las canciones cuando quieras
+✅ La contraseña está en el código (la fecha especial)
+✅ Puedes hacer el repo privado sin problema
+
+Para actualizar canciones en el futuro:
+1. Cambia los archivos localmente
+2. git add .
+3. git commit -m "Actualización"
+4. git push
+
+═══════════════════════════════════════════════════════════════
+💕 Hecho con amor - ¡Disfruta tu proyecto!
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Verificación de Archivos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .test-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #ddd;
+        }
+        .success {
+            border-left-color: #4caf50;
+        }
+        .error {
+            border-left-color: #f44336;
+        }
+        .warning {
+            border-left-color: #ff9800;
+        }
+        .status {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .success .status {
+            color: #4caf50;
+        }
+        .error .status {
+            color: #f44336;
+        }
+        .warning .status {
+            color: #ff9800;
+        }
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background: #0b7dda;
+        }
+        #results {
+            margin-top: 20px;
+        }
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Verificador de Archivos</h1>
+    
+    <div class="instructions">
+        <h3>Instrucciones:</h3>
+        <p>1. Abre este archivo en tu navegador (doble click)</p>
+        <p>2. Click en "Verificar Archivos"</p>
+        <p>3. Revisa los resultados abajo</p>
+        <p><strong>Nota:</strong> Este archivo debe estar en la misma carpeta que index.html</p>
+    </div>
+
+    <button onclick="verificarArchivos()">Verificar Archivos</button>
+    
+    <div id="results"></div>
+
+    <script>
+        const canciones = [
+            { carpeta: 'like-you-do-joji', nombre: 'Like You Do - Joji' },
+            { carpeta: 'die-for-you-the-weeknd', nombre: 'Die For You - The Weeknd' },
+            { carpeta: 'como-tu-magic-music-box-leon-larregui', nombre: 'Como Tú - León Larregui' },
+            { carpeta: 'beso-josean-log', nombre: 'Beso - Jósean Log' },
+            { carpeta: 'i-wanna-be-yours-arctic-monkeys', nombre: 'I Wanna Be Yours - Arctic Monkeys' },
+            { carpeta: 'sabor-a-chocolate-elefante', nombre: 'Sabor a Chocolate - Elefante' },
+            { carpeta: 'entre-canibales-soda-stereo', nombre: 'Entre Caníbales - Soda Stereo' },
+            { carpeta: 'querer-querernos-canserbero', nombre: 'Querer Querernos - Canserbero' },
+            { carpeta: 'birdie-leon-larregui', nombre: 'Birdie - León Larregui' },
+            { carpeta: 'locos-leon-larregui', nombre: 'Locos - León Larregui' },
+            { carpeta: 'piel-canela-los-panchos', nombre: 'Piel Canela - Los Panchos' },
+            { carpeta: 'labios-rotos-zoe', nombre: 'Labios Rotos - Zoé' }
+        ];
+
+        async function verificarArchivos() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<h2>Resultados:</h2>';
+            
+            let errores = 0;
+            let advertencias = 0;
+            let exitos = 0;
+
+            for (const cancion of canciones) {
+                const audioPath = `musicas/${cancion.carpeta}/audio.mp3`;
+                const fotoPath = `musicas/${cancion.carpeta}/foto.jpg`;
+                
+                // Verificar audio
+                const audioStatus = await verificarArchivo(audioPath);
+                const fotoStatus = await verificarArchivo(fotoPath);
+                
+                let clase = 'success';
+                let mensaje = `✓ ${cancion.nombre}`;
+                
+                if (!audioStatus && !fotoStatus) {
+                    clase = 'error';
+                    mensaje = `✗ ${cancion.nombre} - Faltan audio.mp3 y foto.jpg`;
+                    errores++;
+                } else if (!audioStatus) {
+                    clase = 'error';
+                    mensaje = `✗ ${cancion.nombre} - Falta audio.mp3`;
+                    errores++;
+                } else if (!fotoStatus) {
+                    clase = 'warning';
+                    mensaje = `⚠ ${cancion.nombre} - Falta foto.jpg`;
+                    advertencias++;
+                } else {
+                    mensaje = `✓ ${cancion.nombre} - Todo bien`;
+                    exitos++;
+                }
+                
+                resultsDiv.innerHTML += `
+                    <div class="test-item ${clase}">
+                        <span class="status">${mensaje}</span>
+                    </div>
+                `;
+            }
+            
+            // Resumen
+            resultsDiv.innerHTML += `
+                <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 5px;">
+                    <h3>📊 Resumen:</h3>
+                    <p><strong style="color: #4caf50;">Exitosos:</strong> ${exitos} canciones completas</p>
+                    <p><strong style="color: #ff9800;">Advertencias:</strong> ${advertencias} (falta imagen)</p>
+                    <p><strong style="color: #f44336;">Errores:</strong> ${errores} (falta audio o ambos)</p>
+                    <hr>
+                    ${errores === 0 && advertencias === 0 
+                        ? '<p style="color: #4caf50; font-size: 18px;">🎉 ¡Perfecto! Tu proyecto está listo para GitHub.</p>' 
+                        : '<p style="color: #f44336;">⚠️ Revisa los archivos faltantes antes de subir a GitHub.</p>'
+                    }
+                </div>
+            `;
+        }
+
+        async function verificarArchivo(path) {
+            try {
+                const response = await fetch(path, { method: 'HEAD' });
+                return response.ok;
+            } catch (error) {
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

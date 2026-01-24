@@ -1,0 +1,95 @@
+═══════════════════════════════════════════════════════════════
+  🚀 GUÍA RÁPIDA - LÉEME PRIMERO
+═══════════════════════════════════════════════════════════════
+
+¡Hola! Este es tu proyecto listo para subir a GitHub Pages.
+
+
+══════════════════════════════════════════════════════════════
+📋 LO QUE TIENES:
+══════════════════════════════════════════════════════════════
+
+✅ index.html                    - Tu página web
+✅ Carpetas de música creadas    - 12 carpetas listas
+✅ Instrucciones completas       - En archivos .txt
+✅ Script de verificación        - Para revisar que todo esté bien
+
+
+══════════════════════════════════════════════════════════════
+⚠️ LO QUE NECESITAS HACER:
+══════════════════════════════════════════════════════════════
+
+1. COPIAR tus archivos MP3 y JPG a las carpetas correspondientes
+   (Mira ESTRUCTURA.txt para ver dónde va cada archivo)
+
+2. VERIFICAR que todo esté bien
+   (Opcional: ejecuta verificar.sh)
+
+3. SUBIR a GitHub
+   (Sigue INSTRUCCIONES.txt o copia comandos de COMANDOS.txt)
+
+
+══════════════════════════════════════════════════════════════
+📂 ARCHIVOS IMPORTANTES:
+══════════════════════════════════════════════════════════════
+
+📖 LEEME.txt              - Este archivo (guía rápida)
+📖 INSTRUCCIONES.txt      - Guía paso a paso COMPLETA
+📖 COMANDOS.txt           - Solo los comandos de Git
+📖 ESTRUCTURA.txt         - Cómo debe verse tu proyecto
+📖 README.md              - Documentación para GitHub
+🔧 verificar.sh           - Script para verificar archivos
+
+
+══════════════════════════════════════════════════════════════
+🎯 ORDEN RECOMENDADO:
+══════════════════════════════════════════════════════════════
+
+1º → Lee ESTRUCTURA.txt
+2º → Copia tus archivos MP3 y JPG
+3º → (Opcional) Ejecuta verificar.sh
+4º → Lee INSTRUCCIONES.txt
+5º → Sigue los pasos de COMANDOS.txt
+6º → ¡Disfruta tu sitio en GitHub Pages!
+
+
+══════════════════════════════════════════════════════════════
+💡 TIPS IMPORTANTES:
+══════════════════════════════════════════════════════════════
+
+✓ Los archivos DEBEN llamarse "audio.mp3" y "foto.jpg"
+✓ Respeta las mayúsculas/minúsculas (todo en minúsculas)
+✓ No cambies los nombres de las carpetas
+✓ Cada MP3 debe pesar menos de 100MB
+✓ Si algo no funciona, lee la sección de problemas en INSTRUCCIONES.txt
+
+
+══════════════════════════════════════════════════════════════
+🎉 RESULTADO FINAL:
+══════════════════════════════════════════════════════════════
+
+Tu sitio estará en:
+https://TU-USUARIO.github.io/TU-REPOSITORIO
+
+Ejemplo:
+https://pablito.github.io/canciones-para-ti
+
+
+══════════════════════════════════════════════════════════════
+❓ ¿NECESITAS AYUDA?
+══════════════════════════════════════════════════════════════
+
+→ Revisa INSTRUCCIONES.txt (tiene TODO explicado)
+→ Si hay errores, revisa la sección "SOLUCIÓN DE PROBLEMAS"
+→ Asegúrate de que Git esté instalado en tu computadora
+
+
+══════════════════════════════════════════════════════════════
+💕 ¡Éxito con tu proyecto!
+══════════════════════════════════════════════════════════════
+
+Este es un regalo muy especial. Tómate tu tiempo para configurarlo
+bien y tu novia podrá disfrutarlo para siempre 🎵
+
+
+═══════════════════════════════════════════════════════════════
