@@ -876,7 +876,10 @@
         const albumCover = document.getElementById('albumCover');
         const albumPlaceholder = document.getElementById('albumPlaceholder');
 
-        const CORRECT_PASSWORD = "21/09/2025";
+        const CONFIG = {
+            PASSWORD_HASH: "6efcdada67ee8dd9dc5bced9158c65cf3ef427f9dc17d32fdee258a42d5c738b",
+            DEFAULT_VOLUME: 50
+        };
 
         let currentSong = null;
         let currentSongIndex = -1;
@@ -1370,13 +1373,21 @@ Te has convertido en mi paz y en mi guía. Solo te pido que te quedes cerca y "m
             e.target.value = v;
         });
 
-        function validatePassword() {
+        async function validatePassword() {
             const val = passwordInput.value.trim();
             if (!/^\d{2}\/\d{2}\/\d{4}$/.test(val)) {
                 showError("Formato incorrecto. Usa dd/mm/aaaa");
                 return;
             }
-            if (val === CORRECT_PASSWORD) {
+            
+            // Hash the input password
+            const encoder = new TextEncoder();
+            const data = encoder.encode(val);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashedInput = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            
+            if (hashedInput === CONFIG.PASSWORD_HASH) {
                 passwordScreen.style.display = 'none';
                 libraryScreen.style.display = 'flex';
                 initializePlaylist();
