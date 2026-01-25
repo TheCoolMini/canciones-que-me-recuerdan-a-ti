@@ -1114,10 +1114,11 @@
         if (isTouchDevice) document.body.classList.add('touch-device');
 
         function convertTextToHTML(text, title = '') {
-            const quoted = text.match(/"[^"]+"/g) || [];
+            // Detectar comillas: rectas "", curvas "", y angulares «»
+            const quoted = text.match(/[""\u201C\u201D][^""\u201C\u201D]+[""\u201C\u201D]/g) || [];
             let html = text;
             quoted.forEach(phrase => {
-                const clean = phrase.replace(/"/g, '');
+                const clean = phrase.replace(/[""\u201C\u201D]/g, '');
                 html = html.replace(phrase, `<span class="highlight">"${clean}"</span>`);
             });
 
@@ -1333,6 +1334,27 @@ Si alguna vez dudas, si el ruido del mundo te hace olvidar lo nuestro, déjame a
 
 Porque sí, te quiero.
 Y no hay otra manera de decirlo. 💙`, "Te quiero en cada instante")
+            },
+            {
+                id: 13,
+                title: "Soñé - En Vivo",
+                artist: "Zoé",
+                audioUrl: "musicas/soñé-en-vivo-zoé/audio.mp3",
+                coverUrl: "musicas/soñé-en-vivo-zoé/foto.jpg",
+                letterTitle: "Pensarte es amarte",
+                letterContent: convertTextToHTML(`Hay personas que no solo llegan a tu vida, sino que la detienen. Contigo me pasa eso: el mundo se pausa, el ruido se apaga, y todo cobra sentido. A veces deseo volver a ese instante exacto donde entendí lo que eras para mí, ese momento en que “mi mundo se paraba entre tus labios”, y supe que nada volvería a sentirse igual.
+
+Amarte no es costumbre, es elección diaria. Es querer repetir la emoción, sentirla una vez más, como cuando necesito “revivir, derretirme una vez más”, perdiéndome sin miedo “mirando tus ojos negros”, donde encuentro calma y verdad.
+
+Hay un deseo que no es posesión, sino permanencia. Por eso sueño con quedarme contigo de la forma más simple y más profunda, “tener ganas de ser aire y que me respires para siempre”, porque a tu lado siento que no hay riesgo, que “no tengo nada que perder” si es contigo.
+
+Estés donde estés, siempre apareces en mis pensamientos. No es algo que controle, simplemente sucede: “todo el tiempo estoy pensando en ti”, en la luz que traes a mi vida, “en el brillo del sol en un rincón del cielo”, en la paz que me da saber que existes.
+
+A veces no sé si te pienso o te sueño, porque tu presencia es tan constante que se mezcla con mis sueños. “Te soñé”, una y otra vez, no porque estés lejos, sino porque incluso despierto sigues habitando en mí. Y aun así, no me canso de sentirlo, porque “todo el tiempo estoy pensando en ti”, como si amarte fuera mi forma más natural de estar en el mundo.
+
+No escribo esto como recuerdo, sino como certeza.
+Estás aquí.
+Y pensarte… es amarte.`, "Pensarte es amarte")
             }];
 
         const playlistPrivate = [
