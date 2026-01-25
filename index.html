@@ -736,6 +736,198 @@
         .letter-area::-webkit-scrollbar-track { background: var(--color-light-gray); border-radius: 2px; }
         .letter-area::-webkit-scrollbar-thumb { background: var(--color-gray); border-radius: 2px; }
         .letter-area::-webkit-scrollbar-thumb:hover { background: #999; }
+    
+        /* Playlist privada */
+        .private-section {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.03) 0%, rgba(139, 115, 85, 0.03) 100%);
+            border-top: 1px solid rgba(139, 69, 19, 0.15);
+            margin-top: 15px;
+        }
+        .private-header {
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        .private-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-highlight);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .private-lock-icon { font-size: 13px; }
+        .unlock-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 6px 14px;
+            background: var(--color-highlight);
+            color: var(--color-white);
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .unlock-btn:hover {
+            background: #6d3410;
+            transform: translateY(-1px);
+        }
+        .unlock-btn.unlocked { background: #666; }
+        .private-playlist-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+            padding: 0 30px;
+        }
+        .private-playlist-container.unlocked {
+            max-height: 500px;
+            overflow-y: auto;
+            opacity: 1;
+            padding: 10px 30px 20px;
+        }
+        .song-item.private {
+            background: rgba(139, 69, 19, 0.02);
+            border-left: 2px solid transparent;
+        }
+        .song-item.private:hover {
+            background: rgba(139, 69, 19, 0.06);
+            border-left: 2px solid var(--color-highlight);
+        }
+
+        /* Modal de contraseña privada */
+        .private-password-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 30px;
+            z-index: 50;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .private-password-modal.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .private-modal-content {
+            text-align: center;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .private-modal-icon {
+            font-size: 40px;
+            color: var(--color-highlight);
+            margin-bottom: 20px;
+        }
+
+        .private-modal-title {
+            font-family: 'Cormorant', serif;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            color: var(--color-black);
+        }
+
+        .private-modal-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .private-password-input {
+            width: 100%;
+            padding: 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            border: 1px solid var(--color-gray);
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            transition: border-color 0.3s ease;
+        }
+
+        .private-password-input:focus {
+            outline: none;
+            border-color: var(--color-highlight);
+        }
+
+        .private-password-input.error {
+            border-color: #d32f2f;
+        }
+
+        .private-error-message {
+            color: #d32f2f;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .private-modal-hint {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .private-modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .private-modal-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .private-modal-btn.cancel {
+            background: var(--color-light-gray);
+            color: #666;
+        }
+
+        .private-modal-btn.cancel:hover {
+            background: var(--color-gray);
+        }
+
+        .private-modal-btn.confirm {
+            background: var(--color-highlight);
+            color: var(--color-white);
+        }
+
+        .private-modal-btn.confirm:hover {
+            background: #6d3410;
+        }
     </style>
 </head>
 <body>
@@ -786,6 +978,34 @@
                 <div class="playlist-subtitle">Canciones que me recuerdan a ti</div>
             </div>
             <div class="playlist-container" id="playlistContainer"></div>
+            <div class="private-section">
+                <div class="private-header">
+                    <div class="private-title">
+                        <i class="fas fa-lock private-lock-icon"></i>
+                        Nuestras Canciones Privadas
+                    </div>
+                    <button class="unlock-btn" id="unlockPrivateBtn">Desbloquear</button>
+                </div>
+                <div class="private-playlist-container" id="privatePlaylistContainer"></div>
+            </div>
+
+            <!-- Modal de contraseña privada -->
+            <div class="private-password-modal" id="privatePasswordModal">
+                <div class="private-modal-content">
+                    <div class="private-modal-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h2 class="private-modal-title">Nuestro Espacio Privado</h2>
+                    <p class="private-modal-subtitle">Ingresa nuestra fecha especial para desbloquear</p>
+                    <input type="text" class="private-password-input" id="privatePasswordInput" placeholder="dd/mm/aaaa" maxlength="10">
+                    <div class="private-error-message" id="privateErrorMessage"></div>
+                    <p class="private-modal-hint">Pista: Una fecha especial de octubre 🍂</p>
+                    <div class="private-modal-buttons">
+                        <button class="private-modal-btn cancel" id="privateModalCancel">Cancelar</button>
+                        <button class="private-modal-btn confirm" id="privateModalConfirm">Desbloquear</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="letter-screen" id="letterScreen">
@@ -875,9 +1095,12 @@
         const totalTimeMusic = document.getElementById('totalTimeMusic');
         const albumCover = document.getElementById('albumCover');
         const albumPlaceholder = document.getElementById('albumPlaceholder');
+        const unlockPrivateBtn = document.getElementById('unlockPrivateBtn');
+        const privatePlaylistContainer = document.getElementById('privatePlaylistContainer');
 
         const CONFIG = {
             PASSWORD_HASH: "6efcdada67ee8dd9dc5bced9158c65cf3ef427f9dc17d32fdee258a42d5c738b",
+            PASSWORD2_HASH: "e42cef94fd61c2de45fc6242e63c5f5825b6ab92a3378d8df6f2ad2228239a1c",
             DEFAULT_VOLUME: 50
         };
 
@@ -1033,19 +1256,6 @@ Una eternidad esperé este instante… y ahora que llegó, no pienso dejar que s
             },
             {
                 id: 8,
-                title: "Querer Querernos",
-                artist: "Canserbero",
-                audioUrl: "musicas/querer-querernos-canserbero/audio.mp3",
-                coverUrl: "musicas/querer-querernos-canserbero/foto.jpg",
-                letterTitle: "Piezas Perfectas",
-                letterContent: convertTextToHTML(`Todo comenzó como un encuentro inevitable de esos que no necesitan explicación, porque "andábamos sin buscarnos, aunque sabiendo que andábamos para encontrarnos". No fue el destino, fue la certeza de que yo "sabía que sabías que sabía que querías". Desde entonces, mi mundo se volvió ligero, como si "fueron nubes la que usé de trampolines" y tuviera finalmente "alas para atravesar las nubes" solo para llegar a ti.
-
-Lo que vivimos es una conexión que la gente ya no entiende. Es esa "plenitud lo que sentí, estando dentro de ti", una armonía donde somos "algo tan simple como que yo voy en ti y tú vas en mí, como dos piezas que encajan perfecto". A veces pienso que "aunque seis mil millones de humanos, tú y yo somos una especie que murió hace tiempo"; somos ese último refugio de lo natural, de lo que significa ser "una hembra y su complemento".
-
-Si por un instante "a través de mis ojos tú te vieras", entenderías por qué te miro con tanta sed y por qué cada caricia es un incendio. Solo quería que supieras, antes de que el tiempo siga su curso, "que me encantó hacerte el amor". Me quedo con el eco de tu risa y la duda de la despedida, pues "ahora quién sabe cuándo volvamos a vernos".`, "Piezas Perfectas")
-            },
-            {
-                id: 9,
                 title: "Birdie",
                 artist: "León Larregui",
                 audioUrl: "musicas/birdie-leon-larregui/audio.mp3",
@@ -1060,7 +1270,7 @@ Eres luz y alegría, fuerza y ternura, el espíritu más dulce que existe. "Tras
 Gracias por ser ese lugar seguro donde mis sueños encuentran paz, y mi corazón, inspiración. Cada día contigo es un regalo que no dejaré de atesorar.`, "Tú, mi gran amor")
             },
             {
-                id: 10,
+                id: 9,
                 title: "Locos",
                 artist: "León Larregui",
                 audioUrl: "musicas/locos-leon-larregui/audio.mp3",
@@ -1075,7 +1285,7 @@ No siempre encuentro el valor de decirlo, pero no puedo seguir guardando esto: "
 Quiero que sepas que cada sonrisa tuya, cada gesto de ternura, es lo que me inspira, lo que me hace querer ser mejor y acercarme a ti siempre. No hay miedo que valga cuando se trata de lo que siento por ti, y todo lo que deseo es que lo sientas también.`, "Lo más bonito de mi vida")
             },
             {
-                id: 11,
+                id: 10,
                 title: "Piel Canela",
                 artist: "Los Panchos",
                 audioUrl: "musicas/piel-canela-los-panchos/audio.mp3",
@@ -1090,7 +1300,7 @@ Tus ojos, tu mirada profunda y la calidez que irradias son más valiosos para m�
 Quiero que sepas que tienes todo mi cariño y mi admiración. Eres esa persona que alcanza a convertir lo simple en memorable, y por eso te llevo en mi pensamiento y en cada latido de mi corazón.`, "Eterno cariño")
             },
             {
-                id: 12,
+                id: 11,
                 title: "Labios rotos",
                 artist: "Zoé",
                 audioUrl: "musicas/labios-rotos-zoe/audio.mp3",
@@ -1103,6 +1313,41 @@ Me he vuelto un refugio para tus miedos y tú el mío para mis silencios. Cuando
 A veces me detengo a pensar en cómo sucedió todo y me sonrío solo. Supongo que "es raro el amor que se te aparece cuando menos piensas", transformando la rutina en algo mágico y dándole sentido a la espera. Ahora entiendo que, cuando la conexión es real, "no importa la distancia, ni el tiempo ni la edad", porque nuestras almas ya se conocían desde antes.
 
 Te has convertido en mi paz y en mi guía. Solo te pido que te quedes cerca y "moja el desierto de mi alma con tu mirar", con esa voz que me da calma y con tu mano en la mía por la eternidad.`, "Eterno Resplandor")
+            },
+            {
+                id: 12,
+                title: "Te quiero",
+                artist: "Hombres G",
+                audioUrl: "musicas/te-quiero-hombres-g/audio.mp3",
+                coverUrl: "musicas/te-quiero-hombres-g/foto.jpg",
+                letterTitle: "Te quiero en cada instante",
+                letterContent: convertTextToHTML(`No quiero que el amor duela ni que se vuelva tristeza. Por eso, cuando te noto frágil, lo único que deseo es protegerte y recordarte que aquí estoy, que no hace falta llorar si caminamos juntos. A veces basta con extender la mano y confiar, como cuando te digo "dame, dame tu mano", porque lo único que quiero es verte bien, verte feliz, verte reír.
+
+Mi cariño por ti no descansa. Está en mis pensamientos, en mis silencios y en cada segundo del día. No es exageración decirlo, es simplemente verdad: "te quiero, y no hago otra cosa que pensar en ti". Incluso cuando el mundo se detiene y tú duermes, yo sigo aquí, cuidando de ti en calma, porque "yo te abrazo y siento que respiras", y en ese instante todo tiene sentido.
+
+Sueño contigo de la manera más sencilla y más pura. Con tu sonrisa, con la cercanía que no necesita palabras. Hay besos que no se dan por prisa, sino por amor, como cuando imagino que "te beso muy despacio las mejillas", solo para que sientas cuánto importas.
+
+No importa la distancia ni el lugar. Mi corazón siempre encuentra la forma de alcanzarte, porque "necesito verte donde quiera que estés". No vivo a medias, no quiero a medias: "solo vivo y respiro para ti", y no me canso de decirlo, ni hoy ni nunca.
+
+Si alguna vez dudas, si el ruido del mundo te hace olvidar lo nuestro, déjame acercarme sin miedo y repetírtelo una vez más, mirándote a los ojos: "abrázame fuerte… déjame que te diga otra vez que te quiero".
+
+Porque sí, te quiero.
+Y no hay otra manera de decirlo. 💙`, "Te quiero en cada instante")
+            }];
+
+        const playlistPrivate = [
+            {
+                id: 12,
+                title: "Querer Querernos",
+                artist: "Canserbero",
+                audioUrl: "musicas/querer-querernos-canserbero/audio.mp3",
+                coverUrl: "musicas/querer-querernos-canserbero/foto.jpg",
+                letterTitle: "Piezas Perfectas",
+                letterContent: convertTextToHTML(`Todo comenzó como un encuentro inevitable de esos que no necesitan explicación, porque "andábamos sin buscarnos, aunque sabiendo que andábamos para encontrarnos". No fue el destino, fue la certeza de que yo "sabía que sabías que sabía que querías". Desde entonces, mi mundo se volvió ligero, como si "fueron nubes la que usé de trampolines" y tuviera finalmente "alas para atravesar las nubes" solo para llegar a ti.
+
+Lo que vivimos es una conexión que la gente ya no entiende. Es esa "plenitud lo que sentí, estando dentro de ti", una armonía donde somos "algo tan simple como que yo voy en ti y tú vas en mí, como dos piezas que encajan perfecto". A veces pienso que "aunque seis mil millones de humanos, tú y yo somos una especie que murió hace tiempo"; somos ese último refugio de lo natural, de lo que significa ser "una hembra y su complemento".
+
+Si por un instante "a través de mis ojos tú te vieras", entenderías por qué te miro con tanta sed y por qué cada caricia es un incendio. Solo quería que supieras, antes de que el tiempo siga su curso, "que me encantó hacerte el amor". Me quedo con el eco de tu risa y la duda de la despedida, pues "ahora quién sabe cuándo volvamos a vernos".`, "Piezas Perfectas")
             }
         ];
 
@@ -1335,7 +1580,155 @@ Te has convertido en mi paz y en mi guía. Solo te pido que te quedes cerca y "m
             selectSong(playlist[prevIndex], prevIndex);
         }
 
-        enterLibraryBtn.addEventListener('click', () => {
+        
+        // Playlist Privada
+        const privatePasswordModal = document.getElementById('privatePasswordModal');
+        const privatePasswordInput = document.getElementById('privatePasswordInput');
+        const privateErrorMessage = document.getElementById('privateErrorMessage');
+        const privateModalCancel = document.getElementById('privateModalCancel');
+        const privateModalConfirm = document.getElementById('privateModalConfirm');
+
+        async function validatePrivatePassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashedInput = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            return hashedInput === CONFIG.PASSWORD2_HASH;
+        }
+
+        let privateUnlocked = false;
+
+        function showPrivateModal() {
+            privatePasswordModal.classList.add('show');
+            privatePasswordInput.value = '';
+            privatePasswordInput.classList.remove('error');
+            privateErrorMessage.style.display = 'none';
+            setTimeout(() => privatePasswordInput.focus(), 100);
+        }
+
+        function hidePrivateModal() {
+            privatePasswordModal.classList.remove('show');
+            privatePasswordInput.value = '';
+            privatePasswordInput.classList.remove('error');
+            privateErrorMessage.style.display = 'none';
+        }
+
+        function showPrivateError(msg) {
+            privateErrorMessage.textContent = msg;
+            privateErrorMessage.style.display = 'block';
+            privatePasswordInput.classList.add('error');
+            setTimeout(() => {
+                privateErrorMessage.style.display = 'none';
+                privatePasswordInput.classList.remove('error');
+            }, 3000);
+        }
+
+        async function validateAndUnlockPrivate() {
+            const val = privatePasswordInput.value.trim();
+            
+            if (!/^\d{2}\/\d{2}\/\d{4}$/.test(val)) {
+                showPrivateError("Formato incorrecto. Usa dd/mm/aaaa");
+                return;
+            }
+            
+            const isValid = await validatePrivatePassword(val);
+            
+            if (isValid) {
+                privateUnlocked = true;
+                hidePrivateModal();
+                showPrivateSongs();
+                unlockPrivateBtn.textContent = "Bloquear";
+                unlockPrivateBtn.classList.add('unlocked');
+            } else {
+                showPrivateError("Fecha incorrecta. Intenta de nuevo 💔");
+            }
+        }
+
+        function togglePrivatePlaylist() {
+            if (privateUnlocked) {
+                privateUnlocked = false;
+                privatePlaylistContainer.classList.remove('unlocked');
+                unlockPrivateBtn.textContent = "Desbloquear";
+                unlockPrivateBtn.classList.remove('unlocked');
+            } else {
+                showPrivateModal();
+            }
+        }
+
+        // Event listeners del modal privado
+        privateModalCancel.addEventListener('click', hidePrivateModal);
+        
+        privateModalConfirm.addEventListener('click', validateAndUnlockPrivate);
+        
+        privatePasswordInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') validateAndUnlockPrivate();
+        });
+
+        // Auto-formatear la fecha mientras escribe
+        privatePasswordInput.addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+            if (v.length >= 5) v = v.substring(0,5) + '/' + v.substring(5,9);
+            e.target.value = v;
+        });
+
+        function showPrivateSongs() {
+            privatePlaylistContainer.innerHTML = '';
+            
+            if (playlistPrivate.length === 0) {
+                privatePlaylistContainer.innerHTML = '<div style="text-align:center;padding:30px;color:#999;font-family:Inter,sans-serif;font-size:13px;">No hay canciones privadas 🔒</div>';
+            } else {
+                playlistPrivate.forEach((song, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'song-item private';
+                    item.dataset.privateIndex = index;
+                    item.innerHTML = `
+                        <div class="song-number">${playlist.length + index + 1}</div>
+                        <div class="song-info">
+                            <div class="song-title">${song.title}</div>
+                            <div class="song-artist">${song.artist}</div>
+                        </div>
+                        <div class="song-duration">--:--</div>
+                    `;
+                    item.addEventListener('click', () => selectSong(song, playlist.length + index));
+                    privatePlaylistContainer.appendChild(item);
+                });
+                
+                // Cargar duraciones de canciones privadas
+                loadPrivateDurations();
+            }
+            
+            privatePlaylistContainer.classList.add('unlocked');
+        }
+
+        async function loadPrivateDurations() {
+            const privateItems = privatePlaylistContainer.querySelectorAll('.song-item.private');
+            
+            for (let i = 0; i < playlistPrivate.length; i++) {
+                const song = playlistPrivate[i];
+                const tempAudio = new Audio(song.audioUrl);
+                tempAudio.preload = 'metadata';
+
+                await new Promise(resolve => {
+                    tempAudio.addEventListener('loadedmetadata', () => {
+                        const durationEl = privateItems[i]?.querySelector('.song-duration');
+                        if (durationEl) durationEl.textContent = formatTime(tempAudio.duration);
+                        tempAudio.remove();
+                        resolve();
+                    });
+
+                    tempAudio.addEventListener('error', () => {
+                        const durationEl = privateItems[i]?.querySelector('.song-duration');
+                        if (durationEl) durationEl.textContent = '--:--';
+                        tempAudio.remove();
+                        resolve();
+                    });
+                });
+            }
+        }
+
+                enterLibraryBtn.addEventListener('click', () => {
             content.style.display = 'none';
             passwordScreen.style.display = 'flex';
             passwordInput.focus();
@@ -1361,6 +1754,11 @@ Te has convertido en mi paz y en mi guía. Solo te pido que te quedes cerca y "m
             libraryScreen.style.display = 'flex';
             pauseAudio();
         });
+
+        // Event listener para desbloquear playlist privada
+        if (unlockPrivateBtn) {
+            unlockPrivateBtn.addEventListener('click', togglePrivatePlaylist);
+        }
 
         passwordInput.addEventListener('keypress', e => {
             if (e.key === 'Enter') validatePassword();
